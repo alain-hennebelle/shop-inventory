@@ -31,22 +31,34 @@ import {
   Person as PersonIcon,
   Logout as LogoutIcon,
   AccountCircle,
+  ShoppingCart as ShoppingCartIcon,
 } from '@mui/icons-material';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { InventoryProvider, useInventory } from './context/InventoryContext';
+import { CartProvider } from './context/CartContext';
 import ProtectedRoute from './components/ProtectedRoute';
 
-// Pages
-import LandingPage from './pages/LandingPage';
+// Auth Pages
 import Login from './pages/Login';
 import Register from './pages/Register';
 import VerifyEmail from './pages/VerifyEmail';
 import ForgotPassword from './pages/ForgotPassword';
 import ResetPassword from './pages/ResetPassword';
+
+// Admin Pages
 import Dashboard from './pages/Dashboard';
 import InventoryList from './pages/InventoryList';
 import UserProfile from './pages/UserProfile';
 import LowStockAlerts from './components/LowStockAlerts';
+
+// Shop Pages
+import ShopPage from './pages/ShopPage';
+import ProductDetailPage from './pages/ProductDetailPage';
+import CartPage from './pages/CartPage';
+import CheckoutPage from './pages/CheckoutPage';
+import OrderConfirmationPage from './pages/OrderConfirmationPage';
+import OrderHistoryPage from './pages/OrderHistoryPage';
+import OrderDetailPage from './pages/OrderDetailPage';
 
 const drawerWidth = 240;
 
@@ -87,9 +99,10 @@ function AuthenticatedLayout() {
   };
 
   const menuItems = [
-    { text: 'Dashboard', icon: <DashboardIcon />, path: '/dashboard' },
-    { text: 'Inventory', icon: <InventoryIcon />, path: '/inventory' },
-    { text: 'Profile', icon: <PersonIcon />, path: '/profile' },
+    { text: 'Dashboard', icon: <DashboardIcon />, path: '/admin' },
+    { text: 'Inventory', icon: <InventoryIcon />, path: '/admin/inventory' },
+    { text: 'Shop', icon: <ShoppingCartIcon />, path: '/' },
+    { text: 'Profile', icon: <PersonIcon />, path: '/admin/profile' },
   ];
 
   const getRoleColor = (role) => {
@@ -266,10 +279,10 @@ function AuthenticatedLayout() {
       >
         <Toolbar />
         <Routes>
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/inventory" element={<InventoryList />} />
-          <Route path="/profile" element={<UserProfile />} />
-          <Route path="*" element={<Navigate to="/dashboard" replace />} />
+          <Route path="/admin" element={<Dashboard />} />
+          <Route path="/admin/inventory" element={<InventoryList />} />
+          <Route path="/admin/profile" element={<UserProfile />} />
+          <Route path="*" element={<Navigate to="/admin" replace />} />
         </Routes>
       </Box>
 
@@ -307,7 +320,7 @@ function AuthenticatedLayout() {
 }
 
 function AppRoutes() {
-  const { isAuthenticated, loading } = useAuth();
+  const { isAuthenticated, loading, hasAnyRole } = useAuth();
 
   if (loading) {
     return null; // or a loading spinner
@@ -315,17 +328,27 @@ function AppRoutes() {
 
   return (
     <Routes>
-      {/* Public Routes */}
-      <Route path="/" element={<LandingPage />} />
+      {/* Public Shop Routes */}
+      <Route path="/" element={<ShopPage />} />
+      <Route path="/product/:id" element={<ProductDetailPage />} />
+      <Route path="/cart" element={<CartPage />} />
+
+      {/* Auth Routes */}
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
       <Route path="/verify-email" element={<VerifyEmail />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/reset-password" element={<ResetPassword />} />
 
-      {/* Protected Routes */}
+      {/* Protected Customer Routes */}
+      <Route path="/checkout" element={<CheckoutPage />} />
+      <Route path="/order-confirmation/:orderNumber" element={<OrderConfirmationPage />} />
+      <Route path="/orders" element={<OrderHistoryPage />} />
+      <Route path="/orders/:id" element={<OrderDetailPage />} />
+
+      {/* Protected Admin Routes */}
       <Route
-        path="/*"
+        path="/admin/*"
         element={
           <ProtectedRoute>
             <InventoryProvider>
@@ -343,7 +366,9 @@ function App() {
     <ThemeProvider theme={theme}>
       <Router>
         <AuthProvider>
-          <AppRoutes />
+          <CartProvider>
+            <AppRoutes />
+          </CartProvider>
         </AuthProvider>
       </Router>
     </ThemeProvider>

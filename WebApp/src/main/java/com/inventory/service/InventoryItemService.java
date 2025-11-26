@@ -72,6 +72,8 @@ public class InventoryItemService {
                     existingItem.setCategory(updatedItem.getCategory());
                     existingItem.setSupplier(updatedItem.getSupplier());
                     existingItem.setReorderLevel(updatedItem.getReorderLevel());
+                    existingItem.setImageUrl(updatedItem.getImageUrl());
+                    existingItem.setActiveForShop(updatedItem.getActiveForShop());
                     return repository.save(existingItem);
                 })
                 .orElseThrow(() -> new RuntimeException("Item not found with id: " + id));
