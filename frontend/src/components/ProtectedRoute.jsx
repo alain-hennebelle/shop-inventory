@@ -38,7 +38,7 @@ const ProtectedRoute = ({ children, requiredRoles = [], redirectTo = '/login' })
   if (requiredRoles.length > 0 && !hasAnyRole(requiredRoles)) {
     // User is authenticated but doesn't have required role
     // Redirect to dashboard with access denied message
-    return <Navigate to="/dashboard" replace />;
+    return <Navigate to="/admin" replace />;
   }
 
   // User is authenticated and has required role (or no role requirement)

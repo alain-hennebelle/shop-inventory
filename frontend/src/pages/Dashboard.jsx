@@ -41,7 +41,7 @@ function Dashboard() {
   };
 
   useEffect(() => {
-    if (items.length > 0) {
+    if (Array.isArray(items) && items.length > 0) {
       calculateStats();
       calculateCategoryData();
       calculateSupplierData();

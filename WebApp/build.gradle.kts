@@ -28,6 +28,9 @@ dependencies {
     runtimeOnly("io.jsonwebtoken:jjwt-impl:0.11.5")
     runtimeOnly("io.jsonwebtoken:jjwt-jackson:0.11.5")
 
+    // Spring Boot DevTools (hot-reload)
+    developmentOnly("org.springframework.boot:spring-boot-devtools")
+
     // H2 Database (for development)
     runtimeOnly("com.h2database:h2")
 

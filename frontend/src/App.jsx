@@ -279,9 +279,9 @@ function AuthenticatedLayout() {
       >
         <Toolbar />
         <Routes>
-          <Route path="/admin" element={<Dashboard />} />
-          <Route path="/admin/inventory" element={<InventoryList />} />
-          <Route path="/admin/profile" element={<UserProfile />} />
+          <Route path="" element={<Dashboard />} />
+          <Route path="inventory" element={<InventoryList />} />
+          <Route path="profile" element={<UserProfile />} />
           <Route path="*" element={<Navigate to="/admin" replace />} />
         </Routes>
       </Box>

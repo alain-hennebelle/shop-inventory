@@ -31,7 +31,7 @@ export const InventoryProvider = ({ children }) => {
     setError(null);
     try {
       const data = await api.getAllItems();
-      setItems(data);
+      setItems(Array.isArray(data) ? data : []);
     } catch (err) {
       // Use enhanced error message from axios interceptor
       setError(err.userMessage || err.response?.data?.message || 'Failed to fetch items');

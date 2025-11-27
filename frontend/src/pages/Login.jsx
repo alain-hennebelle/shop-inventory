@@ -54,7 +54,7 @@ const Login = () => {
 
     try {
       await login(formData);
-      navigate('/dashboard');
+      navigate('/admin');
     } catch (err) {
       setError(err.message || 'Login failed. Please check your credentials.');
     } finally {

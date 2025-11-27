@@ -1,5 +1,6 @@
 package com.inventory.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
@@ -19,6 +20,7 @@ public class ProductSpecification {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "inventory_item_id", nullable = false)
+    @JsonIgnore
     private InventoryItem inventoryItem;
 
     @NotBlank(message = "Specification key is required")

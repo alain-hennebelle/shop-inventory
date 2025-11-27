@@ -25,7 +25,7 @@ const LandingPage = () => {
   // Redirect to dashboard if already authenticated
   useEffect(() => {
     if (isAuthenticated) {
-      navigate('/dashboard');
+      navigate('/admin');
     }
   }, [isAuthenticated, navigate]);
 
